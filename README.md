@@ -58,9 +58,16 @@ The solution is validated with a scenario-based evaluation using a proof-of-conc
 
 The files are transcribed from Appendix B of the thesis (KTH, 2011). Line numbering matches the printed listings.
 
+### Build
+
+```
+javac -d out src/*.java
+java -cp out FlowControl
+```
+
 ### Notes
 
-- `FlowControl.java` instantiates `ParserTest`, which is not included in the thesis appendix. Replace it with `new Parser()` or add a `ParserTest` subclass to run it.
+- `FlowControl.java` originally instantiated `ParserTest`, which is not included in the thesis appendix; it now uses `new Parser()`.
 - `FlowControl.java` uses a hard-coded Windows path to `example.ecore`. Change it to your local model file.
 - The generated code targets the [MUSIC](http://www.ist-music.eu) middleware, which is needed to compile and run the generated output.
 

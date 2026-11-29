@@ -19,7 +19,7 @@ public class FlowControl {
                 protected void onChange( File file ) {
                     // here we code the action on a change
                     //System.out.println( "File "+ file.getName() +" have change !" );
-                Parser parser = new ParserTest();
+                Parser parser = new Parser();
                 parser.UbiCompToMUSICconverter(fileaddress);
 
                 }
