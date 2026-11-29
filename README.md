@@ -38,12 +38,31 @@ The solution is validated with a scenario-based evaluation using a proof-of-conc
 ```
 .
 ├── docs/       # Thesis, papers, diagrams
-├── src/        # Prototype source code
+├── src/        # Prototype source code (Appendix B of the thesis)
 ├── tests/      # Tests and evaluation scenarios
 └── README.md
 ```
 
-> The prototype source code will be added soon.
+### Source files (`src/`)
+
+| Listing | File | Purpose |
+|---|---|---|
+| B.1 | `FileWatcher.java` | Abstract `TimerTask` that detects changes to a monitored file |
+| B.2 | `FlowControl.java` | Entry point: watches the `.ecore` model and triggers the parser on every change |
+| B.3 | `Parser.java` | Parses the UbiCompForAll `.ecore` model and generates MUSIC middleware code |
+| B.4 | `EvaluatorDetail.java` | Data holder for property-evaluator details |
+| B.5 | `Component.java` | Data holder for a parsed component |
+| B.6 | `Attribute.java` | Data holder for a component attribute |
+| B.7 | `SendEmailService.java` | Example service: simulated e-mail sender |
+| B.8 | `SendSMSService.java` | Example service: simulated SMS sender |
+
+The files are transcribed from Appendix B of the thesis (KTH, 2011). Line numbering matches the printed listings.
+
+### Notes
+
+- `FlowControl.java` instantiates `ParserTest`, which is not included in the thesis appendix. Replace it with `new Parser()` or add a `ParserTest` subclass to run it.
+- `FlowControl.java` uses a hard-coded Windows path to `example.ecore`. Change it to your local model file.
+- The generated code targets the [MUSIC](http://www.ist-music.eu) middleware, which is needed to compile and run the generated output.
 
 ## License
 
